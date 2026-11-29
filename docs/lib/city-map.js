@@ -58,8 +58,8 @@ export function mountCityMap(frame, destinations, onPick) {
         context.fillText(Math.abs(longitude) + (longitude < 0 ? '°W' : '°E'), x, height - 10);
       }
       for (let latitude = Math.ceil(view.south / 5) * 5; latitude < view.north; latitude += 5) {
-        const [left, y] = point(view.south, view.west);
-        const [right] = point(view.south, view.east);
+        const [left, y] = point(latitude, view.west);
+        const [right] = point(latitude, view.east);
         context.beginPath();
         context.moveTo(left, y);
         context.lineTo(right, y);

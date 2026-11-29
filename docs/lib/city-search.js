@@ -7,8 +7,6 @@ export function mountCitySearch({ lookup, destinations, onSelect = () => {} }) {
   const results = lookup.querySelector('.city-results');
   const location = lookup.querySelector('.map-location');
   const choose = city => {
-    field.value = city.name;
-    results.replaceChildren();
     select(city);
     onSelect(city);
   };
@@ -17,6 +15,8 @@ export function mountCitySearch({ lookup, destinations, onSelect = () => {} }) {
   function select(city) {
     map.select(city);
     location.textContent = city ? city.name + ' · ' + city.province : '选择地图标记，或搜索城市定位。';
+    field.value = city?.name ?? '';
+    results.replaceChildren();
   }
 
   function display() {
