@@ -104,7 +104,7 @@ form.addEventListener('submit', async event => {
   try {
     const result = await submitTurn(message);
     addMessage('你', message);
-    addMessage('晴途', result.reply);
+    addMessage('旅程簿', result.reply);
     input.value = '';
     input.placeholder = '例如，第二天改成室内，预算降到 450 元。';
     status.textContent = result.plan ? '行程已更新' : '等待补充';
