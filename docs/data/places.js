@@ -1,0 +1,153 @@
+// The cited pages establish the place and its visitor context. Admission bands
+// and visit lengths are planning estimates for a standard adult, in CNY and minutes.
+const source = (label, url) => ({ label, url });
+
+const cdDistrict = source('青羊区 · 旅游景点公示表', 'https://cdsqyq.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=3d1c73d293724f5baeaec4e7f8d19c28.pdf');
+const cdShrine = source('成都武侯祠博物馆', 'https://wuhouci.net.cn/');
+const bjDirectory = source('北京市文旅局 · 景点目录', 'https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html');
+const shHuangpu = source('上海市政府 · 黄浦区', 'https://www.shanghai.gov.cn/huangpu/index.html');
+const shPudong = source('上海市政府 · 浦东文旅', 'https://www.shanghai.gov.cn/pdwl/index.html');
+const xaDirectory = source('西安市政府 · A级景区表', 'https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html');
+const xaMuseums = source('西安市文物局 · 博物馆信息', 'https://wwj.xa.gov.cn/xxgk/wbxx/62d8ba0ef8fd1c4c210ae016.html');
+const cqWalk = source('重庆市政府 · 山城步道', 'https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_app.html');
+const cqRoutes = source('重庆市政府 · 观光线路', 'https://www.cq.gov.cn/ywdt/jrcq/202501/t20250123_14196963.html');
+
+export const places = {
+  chengdu: [
+    { id: 'cd-park', name: '人民公园', area: '青羊中心', setting: 'outdoor', tags: ['nature', 'food'], minutes: 90,
+      admission: [0, 0], source: cdDistrict, description: '沿园路散步，可以在茶馆留一段休息时间。' },
+    { id: 'cd-kuanzhai', name: '宽窄巷子', area: '青羊中心', setting: 'outdoor', tags: ['history', 'food', 'photo'], minutes: 90,
+      admission: [0, 0], source: cdDistrict, description: '步行穿过宽巷子、窄巷子，留意沿街院落。' },
+    { id: 'cd-wuhou', name: '成都武侯祠博物馆', area: '武侯祠片区', setting: 'mixed', tags: ['history', 'architecture'], minutes: 120,
+      admission: [45, 65], source: cdShrine, description: '把三国人物陈列与祠堂院落放在同一次参观。' },
+    { id: 'cd-jinli', name: '锦里', area: '武侯祠片区', setting: 'outdoor', tags: ['food', 'history', 'photo'], minutes: 75,
+      admission: [0, 0], source: cdShrine, description: '沿步行街看老式店面，并安排一段小吃时间。' },
+    { id: 'cd-museum', name: '成都博物馆', area: '青羊中心', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 120,
+      admission: [0, 0], source: source('成都博物馆 · 参观指南', 'https://www.cdmuseum.com/zhinan/'),
+      description: '优先看成都历史常设展，按兴趣挑选楼层。' },
+    { id: 'cd-sichuan', name: '四川博物院', area: '草堂片区', setting: 'indoor', tags: ['museum', 'history'], minutes: 120,
+      admission: [0, 0], source: source('四川博物院', 'https://www.scmuseum.cn/'),
+      description: '挑选巴蜀文物相关展厅，给看展留足时间。' },
+    { id: 'cd-dufu', name: '成都杜甫草堂博物馆', area: '草堂片区', setting: 'mixed', tags: ['history', 'nature', 'architecture'], minutes: 120,
+      admission: [40, 65], source: source('杜甫草堂博物馆 · 草堂简介', 'https://www.cddfct.cn/go-c11.htm'),
+      description: '串联纪念性展陈、茅屋景观与园林步道。' },
+    { id: 'cd-panda', name: '成都大熊猫繁育研究基地', area: '外北片区', setting: 'outdoor', tags: ['nature', 'family', 'photo'], minutes: 180,
+      admission: [50, 75], source: source('成都大熊猫繁育研究基地', 'https://www.panda.org.cn/'),
+      description: '用一个较长时段步行游览，动物活动情况以现场为准。' }
+  ],
+  hangzhou: [
+    { id: 'hz-lake', name: '西湖湖滨与断桥', area: '西湖东岸', setting: 'outdoor', tags: ['nature', 'photo', 'history'], minutes: 120,
+      admission: [0, 0], source: source('杭州英文门户 · 西湖与断桥', 'https://www.ehangzhou.gov.cn/2021-07/08/c_277642.htm'),
+      description: '沿湖滨走到断桥一带，按体力选择折返位置。' },
+    { id: 'hz-hefang', name: '清河坊历史街区', area: '南宋街区', setting: 'outdoor', tags: ['food', 'history', 'photo'], minutes: 90,
+      admission: [0, 0], source: source('杭州英文门户 · 清河坊', 'https://www.ehangzhou.gov.cn/2018-08/15/c_262278.htm'),
+      description: '沿河坊街走访老字号，自选小吃和休息点。' },
+    { id: 'hz-wetland', name: '西溪国家湿地公园', area: '西溪', setting: 'outdoor', tags: ['nature', 'family', 'photo'], minutes: 180,
+      admission: [60, 100], source: source('杭州英文门户 · 西溪湿地', 'https://www.ehangzhou.gov.cn/2022-05/11/c_280456.htm'),
+      description: '选择一段湿地步道，另行决定是否乘船。' },
+    { id: 'hz-tea', name: '中国茶叶博物馆双峰馆区', area: '西湖南线', setting: 'indoor', tags: ['museum', 'food', 'history'], minutes: 100,
+      admission: [0, 0], source: source('杭州英文门户 · 中国茶叶博物馆', 'https://www.ehangzhou.gov.cn/2024-12/18/c_291997.htm'),
+      description: '把时间留给室内茶史展厅，园区步道可视天气决定。' },
+    { id: 'hz-silk', name: '中国丝绸博物馆', area: '西湖南线', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 120,
+      admission: [0, 0], source: source('浙江英文门户 · 中国丝绸博物馆', 'https://www.ezhejiang.gov.cn/2020-11/02/c_558214.htm'),
+      description: '从丝绸史或服饰展厅切入，挑选感兴趣的常设展。' },
+    { id: 'hz-kiln', name: '南宋官窑博物馆', area: '西湖南线', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 90,
+      admission: [0, 0], source: source('杭州英文门户 · 南宋官窑博物馆', 'https://www.ehangzhou.gov.cn/2023-04/06/c_284311.htm'),
+      description: '以室内陶瓷展陈为主，了解南宋官窑工艺。' },
+    { id: 'hz-westlake-museum', name: '杭州西湖博物馆', area: '西湖东岸', setting: 'indoor', tags: ['museum', 'history', 'nature'], minutes: 70,
+      admission: [0, 0], source: source('杭州英文门户 · 西湖博物馆', 'https://www.ehangzhou.gov.cn/2021-06/18/c_277443.htm'),
+      description: '在南山路的展厅看西湖形成、历史和文化相关展陈。' },
+    { id: 'hz-su', name: '苏堤与花港观鱼', area: '西湖南线', setting: 'outdoor', tags: ['nature', 'family', 'photo'], minutes: 120,
+      admission: [0, 0], source: source('杭州英文门户 · 花港观鱼', 'https://www.ehangzhou.gov.cn/2018-06/14/c_271620.htm'),
+      description: '从苏堤南端选一段湖岸与园林步行路。' }
+  ],
+  beijing: [
+    { id: 'bj-palace', name: '故宫博物院', area: '中轴线北段', setting: 'mixed', tags: ['history', 'museum', 'architecture'], minutes: 180,
+      admission: [40, 80], source: source('北京英文门户 · 故宫博物院', 'https://english.beijing.gov.cn/travellinginbeijing/mustvisitsites/202306/t20230608_3127526.html'),
+      description: '以中轴线院落为主，按预约和开放情况取舍展馆。' },
+    { id: 'bj-jingshan', name: '景山公园', area: '中轴线北段', setting: 'outdoor', tags: ['nature', 'photo', 'history'], minutes: 75,
+      admission: [0, 15], source: bjDirectory, description: '沿园路散步，有体力时再登高看城景。' },
+    { id: 'bj-beihai', name: '北海公园', area: '中轴线北段', setting: 'outdoor', tags: ['nature', 'photo', 'architecture'], minutes: 120,
+      admission: [5, 25], source: bjDirectory, description: '选择环湖的一段步道，再按兴趣看园林。' },
+    { id: 'bj-shichahai', name: '什刹海湖岸', area: '中轴线北段', setting: 'outdoor', tags: ['food', 'history', 'photo'], minutes: 90,
+      admission: [0, 0], source: bjDirectory, description: '沿湖岸步行，给胡同里的小吃和休息留时间。' },
+    { id: 'bj-temple', name: '天坛公园', area: '中轴线南段', setting: 'outdoor', tags: ['history', 'architecture', 'nature'], minutes: 120,
+      admission: [15, 40], source: bjDirectory, description: '先考虑祈年殿一带，随后按体力走古柏林步道。' },
+    { id: 'bj-nation', name: '中国国家博物馆', area: '中轴线中段', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 180,
+      admission: [0, 0], source: source('中国国家博物馆 · 服务', 'https://www.chnmuseum.cn/cg/'),
+      description: '为古代中国等常设展预留一个较长时段。' },
+    { id: 'bj-capital', name: '首都博物馆', area: '西城', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 120,
+      admission: [0, 0], source: source('首都博物馆 · 参观服务', 'https://capitalmuseum.org.cn/visit'),
+      description: '参考当日展览，挑选古都历史或民俗主题展厅。' },
+    { id: 'bj-summer', name: '颐和园', area: '海淀西部', setting: 'outdoor', tags: ['nature', 'history', 'architecture'], minutes: 180,
+      admission: [20, 65], source: bjDirectory, description: '以昆明湖岸和长廊一带为主，按体力安排折返。' }
+  ],
+  shanghai: [
+    { id: 'sh-bund', name: '外滩滨水步道', area: '黄浦东部', setting: 'outdoor', tags: ['architecture', 'photo', 'history'], minutes: 90,
+      admission: [0, 0], source: source('上海市政府 · 外滩风景区', 'https://www.shanghai.gov.cn/citywalk/20260625/9dfb6f86b9664e018607b5cc9ec9a53c.html'),
+      description: '沿江看历史建筑群和浦东天际线，按人流选择停留处。' },
+    { id: 'sh-garden', name: '豫园', area: '黄浦东部', setting: 'mixed', tags: ['history', 'architecture', 'photo'], minutes: 90,
+      admission: [30, 50], source: source('上海市文旅推广网 · 豫园', 'https://www.meet-in-shanghai.net/cn/attraction/yu-garden-963336/'),
+      description: '游览园林本体，给假山、池水与厅堂留出观察时间。' },
+    { id: 'sh-market', name: '豫园商城街区', area: '黄浦东部', setting: 'outdoor', tags: ['food', 'architecture', 'history'], minutes: 90,
+      admission: [0, 0], source: shHuangpu, description: '在商城的公共街巷步行，安排点心或茶歇。' },
+    { id: 'sh-museum', name: '上海博物馆人民广场馆', area: '人民广场', setting: 'indoor', tags: ['museum', 'history'], minutes: 120,
+      admission: [0, 0], source: source('上海博物馆 · 人民广场馆', 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west'),
+      description: '根据人民广场馆当日展览安排室内参观。' },
+    { id: 'sh-plan', name: '上海城市规划展示馆', area: '人民广场', setting: 'indoor', tags: ['museum', 'architecture', 'family'], minutes: 110,
+      admission: [0, 0], source: source('上海市政府新闻办 · 城市规划展示馆', 'https://touch.shio.gov.cn/jsp/whjljd_detail.jsp?id=74'),
+      description: '通过模型和展陈了解上海的城市空间与建设过程。' },
+    { id: 'sh-nature', name: '上海自然博物馆', area: '静安中心', setting: 'indoor', tags: ['museum', 'family', 'nature'], minutes: 150,
+      admission: [25, 45], source: source('上海自然博物馆 · 介绍', 'https://nao.snhm.org.cn/foreign/gywm_eg/bwgjj.htm'),
+      description: '按同行兴趣选择生命演化或动物主题展区。' },
+    { id: 'sh-wukang', name: '武康路—安福路街区', area: '徐汇', setting: 'outdoor', tags: ['architecture', 'photo', 'food'], minutes: 100,
+      admission: [0, 0], source: source('上海市政府 · 武康路—安福路', 'https://www.shanghai.gov.cn/citywalk/20260625/3492b1b945c146fc96c4585d7b04f00d.html'),
+      description: '沿公共街道慢走，注意为居民出入留出空间。' },
+    { id: 'sh-century', name: '世纪公园', area: '浦东花木', setting: 'outdoor', tags: ['nature', 'family', 'photo'], minutes: 120,
+      admission: [0, 0], source: shPudong, description: '沿公园湖岸与草坪走一段，预留户外休息时间。' }
+  ],
+  xian: [
+    { id: 'xa-wall', name: '西安城墙永宁门段', area: '城墙南门', setting: 'outdoor', tags: ['history', 'photo', 'architecture'], minutes: 120,
+      admission: [50, 70], source: xaDirectory, description: '从南门附近选一段城墙步行，租车费用另计。' },
+    { id: 'xa-stele', name: '西安碑林博物馆', area: '城墙南门', setting: 'indoor', tags: ['museum', 'history'], minutes: 120,
+      admission: [55, 95], source: xaMuseums, description: '优先看室内碑刻与书法主题展厅，按开放区域调整。' },
+    { id: 'xa-museum', name: '西安博物院展厅', area: '小雁塔', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 120,
+      admission: [0, 0], source: xaMuseums, description: '将时段用于博物院室内展陈，园区可另安排。' },
+    { id: 'xa-history', name: '陕西历史博物馆本馆', area: '小寨与大雁塔', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 150,
+      admission: [0, 0], source: source('陕西历史博物馆', 'https://www.sxhm.com/Site/Index/index.html'),
+      description: '选择本馆常设展，确认参观地点与票种。' },
+    { id: 'xa-pagoda', name: '大雁塔北广场', area: '小寨与大雁塔', setting: 'outdoor', tags: ['architecture', 'photo', 'history'], minutes: 75,
+      admission: [0, 0], source: xaDirectory, description: '在公共广场看塔的外景，登塔另行安排。' },
+    { id: 'xa-tang', name: '大唐不夜城步行街', area: '小寨与大雁塔', setting: 'outdoor', tags: ['food', 'photo', 'architecture'], minutes: 90,
+      admission: [0, 0], source: source('西安市政府 · 大唐不夜城旅游环线', 'https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/2104406003366875138.html'),
+      description: '沿开放步行街散步，演出场次以当日公布为准。' },
+    { id: 'xa-daming', name: '大明宫国家遗址公园', area: '城北', setting: 'outdoor', tags: ['history', 'nature', 'architecture'], minutes: 150,
+      admission: [0, 90], source: xaDirectory, description: '选一条遗址公园步道，按票区决定参观深度。' },
+    { id: 'xa-warriors', name: '秦始皇帝陵博物院', area: '临潼', setting: 'mixed', tags: ['museum', 'history', 'family'], minutes: 180,
+      admission: [110, 150], source: source('秦始皇帝陵博物院 · 票务', 'https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html'),
+      description: '优先安排兵马俑展区，同日保留进出临潼的交通时间。', note: '临潼往返车程与接驳费用需另核实。' }
+  ],
+  chongqing: [
+    { id: 'cq-jiefangbei', name: '解放碑步行街', area: '渝中中心', setting: 'outdoor', tags: ['food', 'architecture', 'photo'], minutes: 90,
+      admission: [0, 0], source: cqRoutes, description: '以解放碑为起点逛步行街，留出午餐或小吃时间。' },
+    { id: 'cq-hongya', name: '洪崖洞滨江外景', area: '渝中中心', setting: 'outdoor', tags: ['architecture', 'photo', 'food'], minutes: 75,
+      admission: [0, 0], source: source('重庆市政府 · 洪崖洞', 'https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html'),
+      description: '从公共滨江空间看建筑外景，高峰时绕开拥挤点。' },
+    { id: 'cq-shancheng', name: '山城巷步道', area: '渝中中心', setting: 'outdoor', tags: ['history', 'architecture', 'photo'], minutes: 90,
+      admission: [0, 0], source: cqWalk, description: '走一段带台阶的山城街巷，按体力选择进出口。', note: '步道有台阶，通行条件需核实。' },
+    { id: 'cq-cqmuseum', name: '重庆中国三峡博物馆', area: '大礼堂片区', setting: 'indoor', tags: ['museum', 'history', 'family'], minutes: 140,
+      admission: [0, 0], source: source('重庆市政府 · 三峡博物馆', 'https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html'),
+      description: '优先看三峡主题展，再按兴趣浏览重庆历史相关展厅。' },
+    { id: 'cq-plan', name: '重庆市规划展览馆', area: '江北嘴', setting: 'indoor', tags: ['museum', 'architecture', 'family'], minutes: 110,
+      admission: [0, 0], source: source('重庆市政府 · 规划展览馆', 'https://www.cq.gov.cn/ywdt/bmts/202204/t20220425_10656491.html'),
+      description: '以室内模型与展陈了解重庆的山水格局和城市规划。' },
+    { id: 'cq-science', name: '重庆科技馆', area: '江北嘴', setting: 'indoor', tags: ['museum', 'family'], minutes: 140,
+      admission: [0, 0], source: source('重庆市政府 · 重庆科技馆', 'https://www.cq.gov.cn/zjcq/bywh/whss/kjg/'),
+      description: '按年龄和兴趣选择互动常设展区。' },
+    { id: 'cq-huguang', name: '重庆湖广会馆', area: '渝中中心', setting: 'mixed', tags: ['history', 'architecture', 'museum'], minutes: 100,
+      admission: [25, 45], source: source('重庆市文旅委 · 湖广会馆', 'https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182428.html'),
+      description: '在会馆建筑群内看戏楼、院落及相关展陈。' },
+    { id: 'cq-ciqikou', name: '磁器口古镇街区', area: '沙坪坝', setting: 'outdoor', tags: ['food', 'history', 'architecture'], minutes: 120,
+      admission: [0, 0], source: cqRoutes, description: '沿公共街巷走走，给地方小吃安排一段时间。' }
+  ]
+};
