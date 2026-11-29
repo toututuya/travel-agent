@@ -21,7 +21,7 @@ async function http(t, options) {
 
 test('the Express entry serves the UI and completes a no-key planning flow', async t => {
   const api = await http(t);
-  assert.match(await (await api.get('/')).text(), /晴途行程/);
+  assert.match(await (await api.get('/')).text(), /<title>旅程簿 · 中文旅游助手<\/title>/);
   assert.match(await (await api.get('/runtime.js')).text(), /server: true, model: false/);
   const question = await (await api.send('想去杭州')).json();
   assert.match(question.reply, /天数/);

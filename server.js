@@ -43,5 +43,5 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const app = createApp({ interpret: createInterpreter(process.env) });
   const host = process.env.HOST || '127.0.0.1';
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, host, () => console.log('晴途行程  http://' + host + ':' + port));
+  app.listen(port, host, () => console.log('旅程簿  http://' + host + ':' + port));
 }
