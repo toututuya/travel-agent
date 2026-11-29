@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>晴途行程 · 城市地图</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="directory">
+    <header>
+      <h1>晴途行程</h1>
+      <p>浏览城市坐标，支持中文与拼音检索。</p>
+    </header>
+    <section class="city-lookup" aria-labelledby="map-heading">
+      <h2 id="map-heading">城市地图</h2>
+      <form role="search">
+        <label for="city-search">搜索城市</label>
+        <div class="search-row">
+          <input id="city-search" type="search" placeholder="城市或拼音" autocomplete="off">
+          <button type="submit">定位</button>
+        </div>
+      </form>
+      <div class="city-results"></div>
+      <div class="map-frame">
+        <canvas aria-hidden="true"></canvas>
+        <div class="map-pins"></div>
+      </div>
+      <p class="map-location" aria-live="polite">选择地图标记，或搜索城市定位。</p>
+      <small>晴途 v1 城市坐标 · 示意地图</small>
+    </section>
+  </main>
+  <script type="module" src="./directory.js"></script>
+</body>
+</html>
